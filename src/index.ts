@@ -1,27 +1,25 @@
-import { fromHono } from "chanfana";
-import { Hono } from "hono";
-import { TaskCreate } from "./endpoints/taskCreate";
-import { TaskDelete } from "./endpoints/taskDelete";
-import { TaskFetch } from "./endpoints/taskFetch";
-import { TaskList } from "./endpoints/taskList";
+import { chatHandler } from "./endpoints/chat";
+import { healthHandler } from "./endpoints/health";
 
-// Start a Hono app
-const app = new Hono<{ Bindings: Env }>();
+export default {
+  async fetch(request: Request, env: any) {
+    const url = new URL(request.url);
 
-// Setup OpenAPI registry
-const openapi = fromHono(app, {
-	docs_url: "/",
-});
+    // Chat route
+    if (url.pathname === "/api/ai" && request.method === "POST") {
+      return chatHandler(request, env);
+    }
 
-// Register OpenAPI endpoints
-openapi.get("/api/tasks", TaskList);
-openapi.post("/api/tasks", TaskCreate);
-openapi.get("/api/tasks/:taskSlug", TaskFetch);
-openapi.delete("/api/tasks/:taskSlug", TaskDelete);
+    // Health check
+    if (url.pathname === "/api/health") {
+      return healthHandler();
+    }
 
-// You may also register routes for non OpenAPI directly on Hono
-// app.get('/test', (c) => c.text('Hono!'))
+    // Static files
+    if (url.pathname.startsWith("/")) {
+      return env.ASSETS.fetch(request);
+    }
 
-// Export the Hono app
-export default app;
-
+    return new Response("Not Found", { status: 404 });
+  }
+};

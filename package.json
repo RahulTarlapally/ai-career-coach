@@ -9,8 +9,16 @@
     "cf-typegen": "wrangler types"
   },
   "dependencies": {
+    "@cloudflare/ai": "^1.1.0",
+    "base64-js": "^1.5.1",
     "chanfana": "^2.6.3",
+    "docx-parser": "^0.2.1",
+    "docx4js": "^3.3.0",
     "hono": "^4.6.20",
+    "itty-router": "^5.0.22",
+    "mustache": "^4.2.0",
+    "pdfjs-dist": "^5.4.394",
+    "unpdf": "^1.4.0",
     "zod": "^3.24.1"
   },
   "devDependencies": {

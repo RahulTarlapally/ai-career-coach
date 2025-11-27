@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Career Coach</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <h1 class="title">AI Career Coach</h1>
+
+  <div class="chat-container">
+    <div id="messages" class="messages"></div>
+
+    <div class="input-wrapper">
+      <label class="upload-icon">
+        📎
+        <input type="file" id="resumeInput" accept=".pdf" hidden>
+      </label>
+
+      <input id="user-input" type="text" placeholder="Type your message..." />
+
+      <button id="send-btn">Send</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
